@@ -1,0 +1,170 @@
+/* ============================================================
+   TRASCENDENCIA · INICIO (Julián, 2026-11-25)
+   Solo para trascendencia/index.html, cargado después de site.css.
+   Cero hex: todo sale de los tokens de :root (en .wine, --teal es vino).
+   Fondos por sección, en orden: blanco, light, blanco, light, blanco,
+   light, blanco, light, tinta (video), blanco, light, vino (contacto).
+   ============================================================ */
+:root{
+  --veil-dark:color-mix(in srgb,var(--ink) 30%,transparent);
+  --hair-on-dark:color-mix(in srgb,var(--white) 22%,transparent);
+}
+
+/* ---------- Hero: tres preguntas con aire entre ellas ---------- */
+.hero-questions>span,.hero-questions>em{display:block}
+.hero-questions>*+*{margin-top:.32em}
+.hero-copy{padding-bottom:0}
+.hero-copy .actions{margin-top:var(--space-6)}
+
+/* ---------- 01 · La pregunta, dicha como burbuja ---------- */
+.ask{background:var(--light)}
+.ask-label{color:var(--terra);margin:0 0 var(--gap-head)}
+.ask-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(var(--space-5),6vw,var(--space-8));align-items:end}
+.ask-bubble{position:relative;background:var(--teal);border-radius:56px 56px 56px 0;padding:clamp(36px,4.2vw,64px);margin-bottom:40px}
+.ask-bubble::after{content:'';position:absolute;left:0;bottom:-38px;width:64px;height:40px;background:var(--teal);clip-path:polygon(0 0,100% 0,0 100%)}
+.ask-bubble h2{font-weight:300;font-size:clamp(30px,3.1vw,48px);line-height:1.18;letter-spacing:-.03em;color:var(--on-wine);text-wrap:pretty}
+.ask-bubble strong{font-weight:600;color:var(--white)}
+.ask-reply{border-top:1px solid var(--terra);padding-top:var(--space-3);margin-bottom:40px}
+.ask-reply p{font-size:clamp(19px,1.55vw,22px);line-height:1.55;color:var(--body-text);max-width:34ch;margin:0 0 var(--space-3)}
+
+/* ---------- 02 · Lo que hacen en pareja: tres pasos numerados ---------- */
+.gains-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(var(--space-5),7vw,120px);align-items:center}
+.gains-photo img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:2px 2px 2px 110px}
+.gains-copy>.label{color:var(--terra)}
+.gains-copy h2{font-size:clamp(34px,3.4vw,52px)}
+.gains-lead{font-size:clamp(18px,1.45vw,21px);line-height:1.55;color:var(--body-text);max-width:40ch;margin:var(--space-3) 0 var(--space-5)}
+.gains-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.gains-list li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:var(--space-3);align-items:center;padding:var(--space-3) 0;border-bottom:1px solid var(--line)}
+.gains-n{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--teal);color:var(--white);font:14px 'Courier New',monospace;letter-spacing:.04em}
+.gains-list h3{font-size:clamp(22px,1.8vw,27px);margin:0 0 4px}
+.gains-list p{margin:0;color:var(--gray);font-size:17px}
+
+/* ---------- 03 · Tres preguntas ---------- */
+#preguntas .pillar{border-top:0;padding-top:0}
+#preguntas .pillar-foto{margin-bottom:var(--space-3)}
+#preguntas .pillar h3{font-size:clamp(26px,2.2vw,32px);margin-bottom:var(--space-2)}
+
+/* ---------- 04 · Modalidades: la completa manda, las otras dos la siguen ---------- */
+#modalidades .pillar{border-top:0;padding-top:0}
+#modalidades .pillar:first-child .pillar-foto{border-radius:2px 110px 2px 2px}
+@media(min-width:1001px){
+  #modalidades .pillars.modalities{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--space-5) clamp(var(--space-5),5vw,var(--space-7))}
+  #modalidades .pillar:first-child{grid-row:1/3}
+  #modalidades .pillar:first-child h3{font-size:clamp(34px,3vw,44px)}
+  #modalidades .pillar:not(:first-child){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto auto 1fr auto;column-gap:var(--space-4)}
+  #modalidades .pillar:not(:first-child)>*{grid-column:2}
+  #modalidades .pillar:not(:first-child) .pillar-foto{grid-column:1;grid-row:1/-1;margin:0;aspect-ratio:auto;height:100%;min-height:240px}
+  #modalidades .pillar:not(:first-child) .text-link{align-self:end;justify-self:start}
+  #modalidades .pillar:not(:first-child)+.pillar{border-top:1px solid var(--line);padding-top:var(--space-5)}
+}
+
+/* ---------- 05 · Lo que incluye: titular a lo ancho, dos partes, galería ---------- */
+.includes-head{max-width:980px;margin-bottom:var(--gap-head)}
+.includes-head h2{font-size:clamp(34px,3.6vw,56px)}
+.includes-steps{display:grid;grid-template-columns:1fr 1fr;gap:clamp(var(--space-4),5vw,var(--space-7));margin-bottom:var(--space-6)}
+.includes-steps article{border-top:1px solid var(--line-light);padding-top:var(--space-3)}
+.includes-steps .number{display:block;font:14px 'Courier New',monospace;color:var(--terra);margin-bottom:var(--space-2)}
+.includes-steps h3{font-size:clamp(25px,2.1vw,30px);margin-bottom:var(--space-1)}
+.includes-steps p{color:var(--gray);margin:0;max-width:44ch}
+
+/* ---------- 06 · Lo que se llevan: el libro y el video, cada uno con su peso ---------- */
+.keeps .section-head{align-items:end}
+.keeps .section-head h2{font-size:clamp(34px,3.6vw,56px);max-width:820px}
+.keeps-aside{max-width:340px}
+.keeps-aside p{color:var(--gray);margin:0 0 var(--space-1)}
+.keeps-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(var(--space-2),2vw,28px)}
+.keep{display:flex;flex-direction:column;padding:clamp(28px,3.6vw,56px);color:var(--white)}
+.keep-book{background:var(--teal);border-radius:2px 2px 2px 110px}
+.keep-video{background:var(--clay);border-radius:2px 2px 110px 2px}
+.keep-stage{height:clamp(220px,21vw,300px);display:flex;align-items:center;justify-content:center;margin-bottom:var(--space-5)}
+.keep>.label{margin:0 0 var(--space-2)}
+.keep-book>.label{color:var(--terra-lo)}
+.keep-video>.label{color:var(--light-wine)}
+.keep h3{font-size:clamp(34px,3.2vw,48px);letter-spacing:-.035em;margin-bottom:var(--space-2)}
+.keep p:not(.label){font-size:17px;max-width:40ch;margin:0}
+.keep-book p:not(.label){color:var(--on-wine)}
+.keep-video p:not(.label){color:var(--light-wine)}
+.keep .keep-fact{margin-top:auto;padding-top:var(--space-4)}
+.keep .keep-fact::before{content:'';display:block;width:40px;height:1px;background:currentColor;margin-bottom:var(--space-2)}
+/* El libro: un objeto dibujado, sin fingir una entrega real */
+.obj-book{position:relative;width:clamp(150px,13vw,196px);aspect-ratio:3/4;background:var(--light-wine);border-radius:3px 12px 12px 3px;padding:0 18px 24px 34px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:16px 18px 0 -4px var(--veil-dark);transform:rotate(-4deg)}
+.obj-book::before{content:'';position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--terra);border-radius:3px 0 0 3px}
+.obj-book-rule{order:-1;display:block;width:28px;height:1px;background:var(--terra);margin-bottom:12px}
+.obj-book-title{font:300 clamp(20px,1.7vw,25px)/1.1 var(--sans);letter-spacing:-.02em;color:var(--teal)}
+/* El video: un cuadro de 16:9 con su línea de siete capítulos */
+.obj-video{position:relative;width:min(100%,360px);aspect-ratio:16/9;background:var(--ink);border-radius:6px;box-shadow:16px 18px 0 -4px var(--veil-dark);transform:rotate(3deg)}
+.obj-video::before{content:'';position:absolute;left:50%;top:44%;width:56px;height:56px;margin:-28px 0 0 -28px;border:1px solid var(--hair-on-dark);border-radius:50%}
+.obj-video::after{content:'';position:absolute;left:50%;top:44%;margin:-9px 0 0 -5px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--white)}
+.obj-video-bar{position:absolute;left:16px;right:16px;bottom:16px;display:flex;gap:4px}
+.obj-video-bar i{flex:1;height:3px;background:var(--hair-on-dark)}
+.obj-video-bar i:first-child{background:var(--terra)}
+
+/* ---------- 07 · La plataforma: el teléfono como protagonista ---------- */
+.platform-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(var(--space-5),6vw,var(--space-8));align-items:center}
+.platform-copy>.label{color:var(--terra)}
+.platform h2{font-size:clamp(34px,3.6vw,56px)}
+.platform-lead{color:var(--gray);max-width:46ch;margin:var(--space-3) 0 var(--space-5)}
+.platform-points{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.platform-points li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:var(--space-2);align-items:baseline;padding:var(--space-3) 0;border-bottom:1px solid var(--line);font-size:clamp(20px,1.7vw,25px);line-height:1.3;letter-spacing:-.02em;color:var(--teal)}
+.platform-points .number{font:14px 'Courier New',monospace;color:var(--terra);letter-spacing:0}
+.app-phone{position:relative;margin:0;justify-self:center;width:clamp(240px,23vw,330px);aspect-ratio:1000/2040;filter:drop-shadow(18px 26px 30px var(--veil-dark))}
+
+/* ---------- 10 · Equipo: los quince años, donde responden quién los recibe ---------- */
+.team-years{font-size:clamp(19px,1.55vw,22px);line-height:1.5;color:var(--body-text)}
+.app-phone img{display:block;width:100%;height:100%;object-fit:contain;color:transparent}
+/* Mientras la imagen no exista: un teléfono dibujado con el ícono vino al centro.
+   Los pseudoelementos de <img> solo se pintan cuando la imagen no carga. */
+.app-phone img::before{content:'';position:absolute;inset:0;background:var(--light-wine);border:10px solid var(--ink);border-radius:44px}
+.app-phone img::after{content:'';position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1/1;transform:translate(-50%,-50%);background:var(--wine) url(/logos-4meaning/wht-icon.png) center/62% no-repeat;border-radius:22%}
+
+/* ---------- 08 · Testimonio en video: de borde a borde ---------- */
+.film{background:var(--ink);color:var(--white)}
+.film-head .label{color:var(--terra-lo);margin:0;padding:var(--space-5) 0}
+.film-video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:92vh;object-fit:cover;background:var(--ink)}
+
+/* ---------- 09 · Testimonios ---------- */
+#testimonios .section-head{align-items:end}
+#testimonios .section-head>.text-link{flex:none}
+#testimonios .voice blockquote em{font-weight:400}
+#testimonios .voices-more{gap:clamp(var(--space-2),2vw,28px)}
+#testimonios .voices-more .voice{background:var(--light);border-top:0;padding:clamp(28px,3vw,44px);border-radius:2px 2px 2px 56px}
+#testimonios .voices-more .voice:last-child{border-radius:2px 2px 56px 2px}
+
+/* ---------- Contacto: filetes en tono vino, sin el azul del sistema teal ---------- */
+.wine .contact .facts-list,.wine .contact .facts-list li{border-color:var(--hair-on-dark)}
+
+/* ---------- Tablet ---------- */
+@media(max-width:1000px){
+  .ask-grid{grid-template-columns:1fr;gap:var(--space-4)}
+  .ask-reply{margin-bottom:0}
+  .gains-grid,.platform-grid{gap:var(--space-5)}
+}
+
+/* ---------- Móvil ---------- */
+@media(max-width:760px){
+  .hero-questions>*+*{margin-top:.22em}
+  .hero-copy{padding-bottom:var(--space-5)}
+  .hero-copy .actions{margin-top:var(--space-4)}
+  .ask-bubble{border-radius:36px 36px 36px 0;padding:28px 24px 32px;margin-bottom:32px}
+  .ask-bubble::after{bottom:-30px;width:48px;height:32px}
+  .ask-bubble h2{font-size:27px;line-height:1.22}
+  .ask-reply p{font-size:18px}
+  .gains-grid,.platform-grid,.keeps-grid,.includes-steps{grid-template-columns:1fr}
+  .gains-photo{order:2}
+  .gains-photo img{aspect-ratio:4/3;border-radius:2px 2px 2px 70px}
+  .gains-list li{grid-template-columns:44px minmax(0,1fr);gap:var(--space-2)}
+  .gains-n{width:44px;height:44px;font-size:13px}
+  .gains-list h3{font-size:22px}
+  .includes-steps{gap:var(--space-4);margin-bottom:var(--space-5)}
+  .keeps-aside{margin-top:var(--space-2)}
+  .keep-book{border-radius:2px 2px 2px 70px}
+  .keep-video{border-radius:2px 2px 70px 2px}
+  .keep-stage{height:200px;margin-bottom:var(--space-4)}
+  .keep h3{font-size:34px}
+  .platform-points li{font-size:20px}
+  .app-phone{width:200px}
+  .film-head .label{padding:var(--space-4) 0}
+  #testimonios .section-head>.text-link{margin-top:var(--space-1)}
+  #testimonios .voices-more .voice,#testimonios .voices-more .voice:last-child{border-radius:2px 2px 2px 48px}
+  .contact .mail{padding:13px 0}
+}
