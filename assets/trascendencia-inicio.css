@@ -120,7 +120,12 @@
 /* ---------- 08 · Testimonio en video: de borde a borde ---------- */
 .film{background:var(--ink);color:var(--white)}
 .film-head .label{color:var(--terra-lo);margin:0;padding:var(--space-5) 0}
-.film-video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:92vh;object-fit:cover;background:var(--ink)}
+.film-video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:calc(100svh - var(--nav-h));object-fit:contain;background:var(--ink)}
+.film-stage{position:relative}
+.film-sound{position:absolute;top:var(--space-3);right:calc((100% - min(100%, (100svh - var(--nav-h)) * 16 / 9)) / 2 + var(--space-3));min-height:48px;padding:12px 22px 12px 46px;border:1px solid var(--white);border-radius:100px;background:color-mix(in srgb,var(--ink) 55%,transparent);color:var(--white);font-size:15px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.film-sound::before{content:'';position:absolute;left:20px;top:50%;width:16px;height:16px;transform:translateY(-50%);background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z'/%3E%3C/svg%3E") center/contain no-repeat}
+.film-sound:hover{background:var(--white);color:var(--ink)}
+.film-sound[hidden]{display:none}
 
 /* ---------- 09 · Testimonios ---------- */
 #testimonios .section-head{align-items:end}
@@ -164,6 +169,8 @@
   .platform-points li{font-size:20px}
   .app-phone{width:200px}
   .film-head .label{padding:var(--space-4) 0}
+  .film-sound{top:12px;right:12px;min-height:44px;padding:10px 16px 10px 38px;font-size:14px}
+  .film-sound::before{left:14px;width:15px;height:15px}
   #testimonios .section-head>.text-link{margin-top:var(--space-1)}
   #testimonios .voices-more .voice,#testimonios .voices-more .voice:last-child{border-radius:2px 2px 2px 48px}
   .contact .mail{padding:13px 0}
