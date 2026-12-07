@@ -755,3 +755,6 @@ h2{text-wrap:balance}
 .editorial-header.has-photo .hero-wide.grupo{height:auto}
 .editorial-header.has-photo .hero-wide.grupo img{height:auto;aspect-ratio:2/1;object-position:50% 12%}
 @media(max-width:760px){.editorial-header.has-photo .hero-wide.grupo img{aspect-ratio:3/2}}
+/* Botones sin párrafo intermedio (2026-12-07) */
+.hero-copy h1:not(.hero-questions)+.actions{margin-top:40px}
+@media(max-width:760px){.hero-copy h1:not(.hero-questions)+.actions{margin-top:30px}}
