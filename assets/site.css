@@ -743,3 +743,9 @@ h2{text-wrap:balance}
   .wide-photo.cita img{position:static;display:block;height:280px;width:100%;object-fit:cover}
   .wide-photo.cita .photo-overlay{background:none;min-height:0;padding:40px 20px 48px}
 }
+
+/* Sin etiquetas sobre los títulos (2026-12-07) */
+.journal-cover{justify-content:flex-end}
+.hero-top>.back-brand:only-child{display:inline-flex}
+.article-header .article-lead+.label{margin:var(--space-3) 0 0}
+.article-header .text-link+h1{margin-top:var(--space-5)}
