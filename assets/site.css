@@ -761,9 +761,9 @@ h2{text-wrap:balance}
 
 /* Banda con el logo encima: solo donde se le pone la clase */
 .article-photo.con-logo .banda{position:relative;display:block;line-height:0}
-.article-photo.con-logo .banda::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:2px 110px 2px 2px;background:linear-gradient(to top,rgba(23,19,16,.70) 0%,rgba(23,19,16,.34) 18%,rgba(23,19,16,0) 44%)}
+.article-photo.con-logo .banda::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:2px 110px 2px 2px;background:linear-gradient(to top,rgba(23,19,16,.82) 0%,rgba(23,19,16,.42) 18%,rgba(23,19,16,0) 44%)}
 .article-photo.con-logo .banda-logo{position:absolute;left:4.5%;bottom:8%;width:min(26%,210px);height:auto;border-radius:0;opacity:.95;pointer-events:none}
 @media(max-width:760px){
-  .article-photo.con-logo .banda::after{border-radius:2px 70px 2px 2px;background:linear-gradient(to top,rgba(23,19,16,.74) 0%,rgba(23,19,16,.38) 22%,rgba(23,19,16,0) 52%)}
+  .article-photo.con-logo .banda::after{border-radius:2px 70px 2px 2px;background:linear-gradient(to top,rgba(23,19,16,.86) 0%,rgba(23,19,16,.46) 22%,rgba(23,19,16,0) 52%)}
   .article-photo.con-logo .banda-logo{width:min(46%,185px);left:6%;bottom:9%}
 }
