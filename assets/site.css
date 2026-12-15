@@ -237,16 +237,7 @@ em{font-style:normal;font-family:inherit;font-weight:inherit;letter-spacing:inhe
 .seal{width:145px;height:auto;margin-right:auto}
 .footer-top:has(.seal)>.footer-logo{display:none}
 /* Blog, perfil y navegación del ecosistema */
-.nav{height:134px}
-.ecosystem-bar{height:34px;border-bottom:1px solid var(--line);background:var(--light)}
-.ecosystem-inner{display:flex;align-items:center;justify-content:space-between;height:100%}
-.ecosystem-inner>.label{font-size:11px;color:var(--gray)}
-.ecosystem-inner nav{display:flex;align-items:center;gap:30px;height:100%;font-size:13px}
-.ecosystem-inner a{height:100%;display:flex;align-items:center;border-bottom:2px solid transparent}
-.ecosystem-inner a[aria-current]{border-bottom-color:var(--terra)}
-.nav-inner{height:100px}
 .nav-links{gap:23px}
-html{scroll-padding-top:155px}
 .footer-links{flex-wrap:wrap;justify-content:end}
 .editorial-header{padding:65px 0 70px}
 .editorial-header h1{max-width:1000px;margin-top:35px}
@@ -309,20 +300,14 @@ html{scroll-padding-top:155px}
 .footer-top{flex-wrap:wrap}
 }
 @media(max-width:900px){.nav-inner .menu{display:block}
-.nav-links{display:none;position:absolute;top:134px;left:0;right:0;padding:28px 6vw;background:white;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line);font-size:16px;gap:20px}
+.nav-links{display:none;position:absolute;top:100px;left:0;right:0;padding:28px 6vw;background:white;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line);font-size:16px;gap:20px}
 .nav-links.open{display:flex}
 .nav-cta{text-align:center}
 .journal-grid{grid-template-columns:1fr 1fr}
 .profile-hero{grid-template-columns:1fr 1fr;gap:30px}
 .profile-manifesto{min-height:450px}
 }
-@media(max-width:760px){.nav{height:114px}
-.nav-inner{height:80px}
-.nav-links{top:114px}
-.ecosystem-inner>.label{display:none}
-.ecosystem-inner nav{width:100%;justify-content:space-between;gap:15px;font-size:12px}
-.ecosystem-bar{height:34px}
-html{scroll-padding-top:135px}
+@media(max-width:760px){.nav-links{top:80px}
 .journal-grid,.related-grid{grid-template-columns:1fr}
 .journal-cover{height:245px;padding:28px}
 .cover-word{font-size:62px}
@@ -381,6 +366,7 @@ figure{margin:0}
 /* Tarjetas de pilar con foto */
 .pillar .pillar-foto{margin:0 0 26px;aspect-ratio:4/3;overflow:hidden;background:var(--light)}
 .pillar .pillar-foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.aip-logo{display:block;height:72px;width:auto;margin-top:var(--space-3);mix-blend-mode:multiply}
 .pillar:hover .pillar-foto img{transform:scale(1.035)}
 .pillars.three{grid-template-columns:repeat(3,1fr)}
 .pillars.two{grid-template-columns:repeat(2,1fr)}
@@ -609,7 +595,7 @@ h1,h2{text-wrap:balance}
   --y-regular:clamp(var(--space-6),6.7vw,var(--space-8));   /* 64 a 375, 96 a 1440 */
   --gap-label:clamp(var(--space-2),1.7vw,var(--space-3));   /* etiqueta a titular: 16 / 24 */
   --gap-head:clamp(var(--space-4),3.4vw,var(--space-5));    /* titular de seccion a contenido: 32 / 48 */
-  --nav-h:134px;
+  --nav-h:100px;
 }
 /* 1. Cuatro ritmos, asignados por lo que la seccion CONTIENE, sin tocar el HTML:
       franja 48/32, compacto 64/48, regular 96/64 y con filete 64 arriba/96 abajo */
