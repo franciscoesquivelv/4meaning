@@ -367,6 +367,40 @@ figure{margin:0}
 .pillar .pillar-foto{margin:0 0 26px;aspect-ratio:4/3;overflow:hidden;background:var(--light)}
 .pillar .pillar-foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .aip-logo{display:block;height:72px;width:auto;margin-top:var(--space-3);mix-blend-mode:multiply}
+/* Equipo: filosofia. Tarjetas blancas sobre la banda gris, una tarjeta destacada en vino y el aval en dos columnas */
+.filosofia .section-head{align-items:end}
+.filosofia .section-head>div{flex:1 1 auto}
+.filosofia .section-head h2{max-width:none}
+.filosofia .section-head p{flex:0 0 400px;max-width:400px}
+@media(max-width:1100px){.filosofia .section-head{display:block}.filosofia .section-head p{max-width:none;margin-top:var(--space-3)}}
+.filo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-3)}
+.filo-card{background:var(--white);padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-2);border-top:3px solid var(--terra)}
+.filo-card .number{font:14px 'Courier New';color:var(--terra);letter-spacing:.08em}
+.filo-card h3{font-size:clamp(28px,2.6vw,38px)}
+.filo-card p{margin:0;color:var(--body-text)}
+.filo-feature{grid-column:1/-1;background:var(--wine);border-top-color:var(--terra-lo);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--space-6);align-items:start;color:var(--white)}
+.filo-feature .number{color:var(--terra-lo)}
+.filo-feature-text{display:flex;flex-direction:column;gap:var(--space-2)}
+.filo-feature p{color:var(--on-wine)}
+.filo-list{margin:0;display:flex;flex-direction:column}
+.filo-list>div{padding:var(--space-3) 0;border-top:1px solid rgba(224,204,208,.28)}
+.filo-list>div:last-child{border-bottom:1px solid rgba(224,204,208,.28)}
+.filo-list dt{font-size:clamp(22px,2vw,28px);letter-spacing:-.035em;color:var(--white);margin-bottom:6px}
+.filo-list dd{margin:0;font-size:16px;line-height:1.6;color:var(--on-wine)}
+.filo-aval{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-6);margin-top:var(--space-7)}
+.filo-aval article{border-top:1px solid var(--line-light);padding-top:var(--space-3)}
+.filo-aval h3{margin-bottom:var(--space-2)}
+.filo-aval p{color:var(--gray);margin-bottom:var(--space-3)}
+.aip-row{display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap}
+.aip-row .aip-logo{margin-top:0}
+.aip-logo-link{display:block;transition:opacity .25s}
+.aip-logo-link:hover{opacity:.75}
+@media(max-width:760px){
+  .filo-grid,.filo-aval{grid-template-columns:1fr}
+  .filo-feature{grid-template-columns:1fr;gap:var(--space-4)}
+  .filo-card{padding:var(--space-4) var(--space-3)}
+  .filo-aval{gap:var(--space-5);margin-top:var(--space-6)}
+}
 .pillar:hover .pillar-foto img{transform:scale(1.035)}
 .pillars.three{grid-template-columns:repeat(3,1fr)}
 .pillars.two{grid-template-columns:repeat(2,1fr)}
