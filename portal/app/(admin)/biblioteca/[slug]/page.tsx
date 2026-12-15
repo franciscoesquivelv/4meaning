@@ -7,7 +7,7 @@ import {
   rotuloSensible, type Archivo, type Ficha,
 } from '@/lib/biblioteca/vocabulario'
 import {
-  AVISO, AVISO_TEXTO, BTN_FILA, BTN_SECUNDARIO, EXPLICATIVO, EXPLICATIVO_TEXTO,
+  AVISO, AVISO_TEXTO, BTN_FILA, BTN_PRIMARIO, BTN_SECUNDARIO, EXPLICATIVO, EXPLICATIVO_TEXTO,
   ETIQUETA, H1, H2, PASTILLA_BIEN, PASTILLA_CURSO, PASTILLA_MARCA, PASTILLA_NEUTRA,
   TARJETA, VACIO,
 } from '@/lib/estilos/oficina'
@@ -38,6 +38,11 @@ export default async function FichaPage({ params }: { params: { slug: string } }
     .order('created_at', { ascending: false })
   const archivos = (archivosData ?? []) as Archivo[]
 
+  // Si la ficha es una pagina con secciones, se ofrece leerla en el portal. Si
+  // la tabla de secciones todavia no existe, simplemente no se ofrece.
+  const { count: secciones } = await supabase
+    .from('tr_secciones').select('id', { count: 'exact' }).eq('documento_id', ficha.id).limit(1)
+
   const escribe = puedeEscribir(quien.nivel, ficha.audiencia)
   const tonoAud = ficha.audiencia === 'direccion' ? PASTILLA_MARCA : ficha.audiencia === 'equipo' ? PASTILLA_CURSO : PASTILLA_BIEN
   const tonoEst = ficha.estado === 'vigente' ? PASTILLA_BIEN : ficha.estado === 'historico' ? PASTILLA_NEUTRA : PASTILLA_CURSO
@@ -64,6 +69,7 @@ export default async function FichaPage({ params }: { params: { slug: string } }
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {(secciones ?? 0) > 0 && <Link href={`/manuales/${ficha.slug}`} className={BTN_PRIMARIO}>Leer en el portal</Link>}
           {escribe && <Link href={`/biblioteca/${ficha.slug}/editar`} className={BTN_SECUNDARIO}>Editar ficha</Link>}
           {quien.nivel === 'direccion' && (
             <BorrarFicha accion={borrarFicha.bind(null, ficha.id)} titulo={ficha.titulo} />
@@ -84,7 +90,7 @@ export default async function FichaPage({ params }: { params: { slug: string } }
       {ficha.forma === 'dato' && (
         <div className={`${EXPLICATIVO} mt-5`}>
           <p className={EXPLICATIVO_TEXTO}>
-            Estos datos no se suben como documento. Viven en su tabla del portal, con permisos por persona. Esta ficha solo dice dónde.
+            Estos datos no se guardan como documento. Están en su propia tabla del portal, con permisos por persona. La ficha solo indica dónde.
           </p>
         </div>
       )}
@@ -107,7 +113,7 @@ export default async function FichaPage({ params }: { params: { slug: string } }
       <h2 className={`${H2} mt-8 mb-3`}>Archivos</h2>
       {archivos.length === 0 ? (
         <div className={VACIO}>
-          Esta ficha no tiene archivo en el portal. Si el original es muy grande, o son datos, queda anotado arriba dónde está.
+          Esta ficha no tiene archivo en el portal. Arriba se indica dónde está el original.
         </div>
       ) : (
         <ul className={`${TARJETA} divide-y divide-line`}>

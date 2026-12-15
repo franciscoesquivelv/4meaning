@@ -42,7 +42,7 @@ export default function AdminTopNav({ userEmail }: AdminTopNavProps) {
   const marca = enPersonaLab ? 'marca-personalab' : ''
 
   return (
-    <header className={`${marca} ${BARRA_CASA}`}>
+    <header className={`${marca} ${BARRA_CASA} print:hidden`}>
       {/* Left: la casa. Lleva al selector de workspace, no al dashboard de
           Trascendencia: 4 Meaning es la capa de arriba, no una sub-marca. */}
       <Link
@@ -102,6 +102,9 @@ export default function AdminTopNav({ userEmail }: AdminTopNavProps) {
             </Link>
             <Link href="/biblioteca" className={navLinkClass('/biblioteca')}>
               Biblioteca
+            </Link>
+            <Link href="/contrasenas" className={navLinkClass('/contrasenas')}>
+              Contraseñas
             </Link>
             <Link href="/usuarios" className={navLinkClass('/usuarios')}>
               Usuarios

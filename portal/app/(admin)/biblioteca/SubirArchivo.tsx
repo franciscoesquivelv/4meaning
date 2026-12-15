@@ -21,7 +21,7 @@ export default function SubirArchivo({ documentoId }: { documentoId: string }) {
 
   async function subir() {
     const archivo = entrada.current?.files?.[0]
-    if (!archivo) { setError('Elige un archivo.'); return }
+    if (!archivo) { setError('Elegir un archivo.'); return }
     setError(null)
     setEstado('subiendo')
     try {
@@ -42,7 +42,7 @@ export default function SubirArchivo({ documentoId }: { documentoId: string }) {
       )
       const { error: errorSubida } = await supabase.storage
         .from(BUCKET).uploadToSignedUrl(j1.ruta, j1.token, archivo)
-      if (errorSubida) throw new Error('El archivo no se pudo subir. Intenta de nuevo.')
+      if (errorSubida) throw new Error('No se pudo subir el archivo. Intentar de nuevo.')
 
       const r3 = await fetch('/api/biblioteca/archivos/registrar', {
         method: 'POST',

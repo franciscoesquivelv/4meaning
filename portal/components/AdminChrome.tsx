@@ -18,7 +18,7 @@ export default function AdminChrome({
   return (
     <>
       {!modoEditor && <AdminTopNav userEmail={userEmail} />}
-      <main className={`${modoEditor ? '' : 'pt-14'} ${SUELO}`}>
+      <main className={`${modoEditor ? '' : 'pt-14 print:pt-0'} ${SUELO}`}>
         {children}
       </main>
     </>

@@ -80,7 +80,7 @@ export async function crearFicha(formData: FormData) {
 
   if (error || !data) {
     const msg = error?.code === '23505'
-      ? 'Ya hay una ficha con esa dirección. Cambia el título o la dirección.'
+      ? 'Ya existe una ficha con esa dirección. Cambiar el título o la dirección.'
       : 'No se pudo crear la ficha.'
     redirect(`/biblioteca/nuevo?error=${encodeURIComponent(msg)}`)
   }

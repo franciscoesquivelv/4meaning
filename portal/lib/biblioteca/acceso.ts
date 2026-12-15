@@ -53,11 +53,11 @@ const TIPOS = new Set([
 
 export function motivoRechazo(mime: string, bytes: number): string | null {
   if (!TIPOS.has(mime)) {
-    return 'Ese tipo de archivo no se admite. Sube PDF, Word, Excel, PowerPoint, una imagen, texto o MP4.'
+    return 'Tipo de archivo no admitido. Se aceptan PDF, Word, Excel, PowerPoint, imágenes, texto y MP4.'
   }
   if (bytes > LIMITE_BYTES) {
     const mb = Math.round(bytes / 1024 / 1024)
-    return `Pesa ${mb} MB y el máximo son 50. Comprímelo, o déjalo en el disco y deja la ficha con su ubicación.`
+    return `El archivo pesa ${mb} MB y el máximo es 50. Comprimirlo, o dejarlo en el disco y anotar su ubicación en la ficha.`
   }
   return null
 }

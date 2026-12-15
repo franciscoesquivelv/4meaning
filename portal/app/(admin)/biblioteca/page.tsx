@@ -47,8 +47,8 @@ export default async function BibliotecaPage({
           </h1>
           <p className="text-sm text-ink mt-2 leading-relaxed">
             {sinTabla
-              ? 'Falta correr en Supabase el archivo 20261215_0900_biblioteca_trascendencia.sql. Es el que crea las tablas y los permisos.'
-              : 'Intenta de nuevo en un momento.'}
+              ? 'Falta ejecutar en Supabase el archivo 20261215_0900_biblioteca_trascendencia.sql. Crea las tablas y los permisos.'
+              : 'Intentar de nuevo en un momento.'}
           </p>
         </div>
       </div>
@@ -90,7 +90,7 @@ export default async function BibliotecaPage({
         <div>
           <h1 className={H1}>Biblioteca</h1>
           <p className={SUBTITULO}>
-            Todo lo que existe de Trascendencia, en un solo lugar. Cada pieza dice qué es, para cuándo, quién la ve y si sigue vigente.
+            Documentos, manuales y materiales de Trascendencia.
           </p>
         </div>
         <Link href="/biblioteca/nuevo" className={BTN_PRIMARIO}>+ Nueva ficha</Link>
@@ -127,7 +127,7 @@ export default async function BibliotecaPage({
           {lista.length === 0 ? (
             <div className={VACIO}>
               {todas.length === 0
-                ? 'La biblioteca está vacía. Crea la primera ficha, o pide que se cargue el catálogo.'
+                ? 'La biblioteca está vacía. Crear la primera ficha o cargar el catálogo.'
                 : q ? 'Nada coincide con esa búsqueda.' : 'No hay fichas en esta vista.'}
             </div>
           ) : (
