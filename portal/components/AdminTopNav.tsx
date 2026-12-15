@@ -100,6 +100,9 @@ export default function AdminTopNav({ userEmail }: AdminTopNavProps) {
             <Link href="/eventos" className={navLinkClass('/eventos')}>
               Eventos
             </Link>
+            <Link href="/biblioteca" className={navLinkClass('/biblioteca')}>
+              Biblioteca
+            </Link>
             <Link href="/usuarios" className={navLinkClass('/usuarios')}>
               Usuarios
             </Link>
