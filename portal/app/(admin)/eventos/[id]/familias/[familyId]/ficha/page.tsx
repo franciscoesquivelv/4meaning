@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
+import { notaDe } from '@/lib/notas'
 import { redirect, notFound } from 'next/navigation'
 import Link from 'next/link'
 import PrintButton from './PrintButton'
@@ -21,15 +22,17 @@ export default async function FichaFamiliaPage({
     .single()
   if (!evento) notFound()
 
-  const { data: familia } = await supabase
+  const { data: familiaFila } = await supabase
     .from('families')
     .select(
-      'id, nombre_familia, nombre1, nombre2, email1, email2, habitacion, notas, status'
+      'id, nombre_familia, nombre1, nombre2, email1, email2, habitacion, status, families_notas(notas)'
     )
     .eq('id', params.familyId)
     .eq('event_id', params.id)
     .single()
-  if (!familia) notFound()
+  if (!familiaFila) notFound()
+  const { families_notas, ...resto } = familiaFila
+  const familia = { ...resto, notas: notaDe(families_notas) }
 
   const { data: intake } = await supabase
     .from('intake_responses')

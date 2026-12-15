@@ -2,9 +2,10 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { familiaVisible } from '@/lib/participante/familia'
 
+// Fecha sin hora: con el mediodia local el dia no se corre en zonas UTC-6.
 function formatDate(d: string | null) {
   if (!d) return '-'
-  return new Date(d).toLocaleDateString('es-MX', {
+  return new Date(d + 'T12:00:00').toLocaleDateString('es-MX', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
@@ -64,7 +65,7 @@ export default async function InfoPage({
 
   if (family?.event_id) {
     const { data: ev } = await supabase
-      .from('events')
+      .from('evento_pareja')
       .select(
         'nombre, ciudad, pais, ubicacion, fecha_inicio, fecha_fin, info_logistica, info_que_llevar, info_vestimenta, info_emergencia'
       )

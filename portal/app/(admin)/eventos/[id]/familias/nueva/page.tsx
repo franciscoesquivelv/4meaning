@@ -4,6 +4,7 @@ import { createBrowserClient } from '@supabase/ssr'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import Link from 'next/link'
+import { guardarNota } from '@/lib/notas'
 
 export default function NuevaFamiliaPage({ params }: { params: { id: string } }) {
   const router = useRouter()
@@ -29,7 +30,7 @@ export default function NuevaFamiliaPage({ params }: { params: { id: string } })
     setSaving(true)
     setError(null)
 
-    const { error } = await supabase.from('families').insert({
+    const { data: creada, error } = await supabase.from('families').insert({
       event_id: params.id,
       nombre_familia: form.nombre_familia,
       nombre1: form.nombre1,
@@ -37,13 +38,13 @@ export default function NuevaFamiliaPage({ params }: { params: { id: string } })
       nombre2: form.nombre2 || null,
       email2: form.email2 || null,
       habitacion: form.habitacion || null,
-      notas: form.notas || null,
       status: 'invited',
-    })
+    }).select('id').single()
 
+    const errNota = creada ? await guardarNota(supabase, 'families_notas', creada.id, form.notas) : null
     setSaving(false)
-    if (error) {
-      setError(error.message)
+    if (error || errNota) {
+      setError(error?.message ?? errNota)
       return
     }
     router.push(`/eventos/${params.id}/familias`)

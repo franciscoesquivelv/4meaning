@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect, notFound } from 'next/navigation'
 import Link from 'next/link'
 import ItinerarioClient from './ItinerarioClient'
+import { notaDe } from '@/lib/notas'
 
 export default async function ItinerarioAdminPage({ params }: { params: { id: string } }) {
   const supabase = createClient()
@@ -22,7 +23,7 @@ export default async function ItinerarioAdminPage({ params }: { params: { id: st
   ] = await Promise.all([
     supabase
       .from('itinerary_items')
-      .select('id, dia, fecha, hora_inicio, hora_fin, titulo, descripcion, tipo, visibilidad, ubicacion, responsable, grupo, notas_staff, orden')
+      .select('id, dia, fecha, hora_inicio, hora_fin, titulo, descripcion, tipo, visibilidad, ubicacion, responsable, grupo, orden, itinerary_notas(notas)')
       .eq('event_id', params.id)
       .order('dia')
       .order('hora_inicio'),
@@ -56,7 +57,7 @@ export default async function ItinerarioAdminPage({ params }: { params: { id: st
       <ItinerarioClient
         eventId={params.id}
         eventName={evento.nombre}
-        items={items ?? []}
+        items={(items ?? []).map(({ itinerary_notas, ...item }) => ({ ...item, notas_staff: notaDe(itinerary_notas) }))}
         teamMembers={teamMembers ?? []}
         isAdmin={isAdmin}
       />

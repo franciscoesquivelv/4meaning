@@ -26,39 +26,38 @@ const BellIcon = () => (
   </svg>
 )
 
-const PenIcon = () => (
+const FolderIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 20h9"/>
-    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+    <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
   </svg>
 )
 
-const CheckStarIcon = () => (
+const UserIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    <circle cx="12" cy="8" r="4"/>
+    <path d="M4 21a8 8 0 0 1 16 0"/>
   </svg>
 )
 
-const FIJAS = [
-  { href: '/mi-retiro', label: 'Inicio',   icon: HomeIcon },
-  { href: '/programa',  label: 'Programa', icon: CalendarIcon },
-  { href: '/avisos',    label: 'Avisos',   icon: BellIcon },
+const NAV_ITEMS = [
+  { href: '/mi-retiro',  label: 'Inicio',     icon: HomeIcon },
+  { href: '/programa',   label: 'Programa',   icon: CalendarIcon },
+  { href: '/avisos',     label: 'Avisos',     icon: BellIcon },
+  { href: '/materiales', label: 'Materiales', icon: FolderIcon },
+  { href: '/configuracion', label: 'Configuración', icon: UserIcon },
 ]
 
-const FIRMAR      = { href: '/acuerdos',    label: 'Firmar',      icon: PenIcon }
-const COMPROMISOS = { href: '/compromisos', label: 'Compromisos', icon: CheckStarIcon }
-
-export default function ParticipantNavLinks({ yaPaso }: { yaPaso: boolean }) {
+export default function ParticipantNavLinks() {
   const pathname = usePathname()
 
-  const navItems = [...FIJAS, yaPaso ? COMPROMISOS : FIRMAR]
+  const navItems = NAV_ITEMS
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-50 bg-paper/95 backdrop-blur-sm border-t border-line"
+      className="fixed bottom-0 left-0 right-0 z-50 bg-paper/95 backdrop-blur-sm border-t border-line md:bottom-auto md:top-0 md:border-t-0 md:border-b"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
-      <div className="max-w-lg mx-auto flex items-center justify-around h-16">
+      <div className="max-w-lg md:max-w-3xl mx-auto flex items-center justify-around h-16 md:h-14 md:justify-start md:gap-2">
         {navItems.map(item => {
           const isActive =
             pathname === item.href ||
@@ -69,10 +68,10 @@ export default function ParticipantNavLinks({ yaPaso }: { yaPaso: boolean }) {
               href={item.href}
               // 44px de alto mínimo: es el objetivo táctil por debajo del cual
               // un dedo empieza a fallar.
-              className="flex flex-col items-center justify-center gap-1 relative px-4 min-h-[44px] flex-1"
+              className="flex flex-col items-center justify-center gap-1 relative px-2 min-h-[44px] flex-1 md:flex-none md:flex-row md:gap-2 md:px-4"
             >
               {isActive && (
-                <span className="absolute top-0 left-1/2 -translate-x-1/2 w-6 h-0.5 bg-wine rounded-full" />
+                <span className="absolute top-0 left-1/2 -translate-x-1/2 w-6 h-0.5 bg-wine rounded-full md:top-auto md:bottom-0" />
               )}
               <span className={isActive ? 'text-wine' : 'text-gray-ui'}>
                 <item.icon />

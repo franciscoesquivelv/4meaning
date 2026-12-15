@@ -119,6 +119,7 @@ export default function EventSubNav({ eventId, eventName, pipelineStatus, fechaF
         { href: `${base}/checklist`,   label: 'Checklist',   nota: 'Lo que falta por hacer, fase por fase' },
         { href: `${base}/equipo`,      label: 'Equipo',      nota: 'Quién acompaña este retiro' },
         { href: `${base}/materiales`,  label: 'Materiales',  nota: 'Lo que se imprime y se lleva' },
+        { href: `${base}/liberaciones`, label: 'Material para parejas', nota: 'Lo de la biblioteca que este evento libera a sus parejas' },
         { href: `${base}/documentos`,  label: 'Documentos',  nota: 'Archivos que la pareja abre desde su app' },
       ],
     },

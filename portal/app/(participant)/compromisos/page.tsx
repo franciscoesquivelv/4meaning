@@ -35,7 +35,7 @@ export default async function CompromisosPage({
   }
 
   const { data: event } = await supabase
-    .from('events')
+    .from('evento_pareja')
     .select('id, nombre, fecha_fin')
     .eq('id', family.event_id)
     .maybeSingle()

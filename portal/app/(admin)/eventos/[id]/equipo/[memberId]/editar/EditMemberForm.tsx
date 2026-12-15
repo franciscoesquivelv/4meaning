@@ -40,7 +40,7 @@ export default function EditMemberForm({ eventId, memberId, initial }: Props) {
       nombre: form.nombre,
       rol: form.rol,
       bio_publica: form.bio_publica || undefined,
-      notas_equipo: form.notas_equipo || undefined,
+      notas_equipo: form.notas_equipo,
       orden: parseInt(form.orden) || 0,
     })
 

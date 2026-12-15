@@ -44,7 +44,7 @@ export default async function EquipoPage({
     // apareceran aqui pronto. No iban a aparecer nunca.
     //
     // No se agrega la columna: NINGUNA pantalla del equipo puede llenarla.
-    // El admin lee y escribe `nombre, rol, bio_publica, notas_equipo, orden`
+    // El admin lee y escribe `nombre, rol, bio_publica, orden`
     // y no tiene manera de subir una foto. Una columna que nadie puede
     // llenar solo hace que el esquema prometa algo que el producto no tiene.
     // Si las fotos del equipo se quieren de verdad, es una pieza completa:

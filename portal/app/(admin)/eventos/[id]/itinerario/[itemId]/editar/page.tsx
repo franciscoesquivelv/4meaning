@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect, notFound } from 'next/navigation'
 import EditarItemForm from './EditarItemForm'
+import { notaDe } from '@/lib/notas'
 
 export default async function EditarItemPage({ params }: { params: { id: string; itemId: string } }) {
   const supabase = createClient()
@@ -13,7 +14,7 @@ export default async function EditarItemPage({ params }: { params: { id: string;
   ] = await Promise.all([
     supabase
       .from('itinerary_items')
-      .select('id, event_id, dia, fecha, hora_inicio, hora_fin, titulo, descripcion, tipo, visibilidad, ubicacion, responsable, grupo, notas_staff')
+      .select('id, event_id, dia, fecha, hora_inicio, hora_fin, titulo, descripcion, tipo, visibilidad, ubicacion, responsable, grupo, itinerary_notas(notas)')
       .eq('id', params.itemId)
       .eq('event_id', params.id)
       .single(),
@@ -26,5 +27,6 @@ export default async function EditarItemPage({ params }: { params: { id: string;
 
   if (!item) notFound()
 
-  return <EditarItemForm item={item} teamMembers={teamMembers ?? []} />
+  const { itinerary_notas, ...resto } = item
+  return <EditarItemForm item={{ ...resto, notas_staff: notaDe(itinerary_notas) }} teamMembers={teamMembers ?? []} />
 }

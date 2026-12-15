@@ -55,7 +55,7 @@ export async function cargarMiRetiro(
 ): Promise<DatosMiRetiro> {
   const base = supabase
     .from('families')
-    .select('id, nombre_familia, event_id, storybook_status, video_status, events(id, nombre, ubicacion, fecha_inicio, fecha_fin, ciudad, nube_url)')
+    .select('id, nombre_familia, event_id, storybook_status, video_status')
 
   const { data: family } = await ('userId' in filtro
     ? base.or(`user_id1.eq.${filtro.userId},user_id2.eq.${filtro.userId}`).limit(1).maybeSingle()
@@ -63,9 +63,15 @@ export async function cargarMiRetiro(
 
   if (!family) return VACIO
 
-  const evento = (family.events as Evento | null) ?? null
-
-  const [{ data: acuerdos }, { data: formulario }, { data: avisos }] = await Promise.all([
+  // El evento se lee por la vista `evento_pareja`: la tabla `events` lleva
+  // costos y notas comerciales que la pareja no puede leer, y la politica que
+  // debia abrirle su fila nunca coincidio (ver 20261215_1400).
+  const [{ data: evento }, { data: acuerdos }, { data: formulario }, { data: avisos }] = await Promise.all([
+    supabase
+      .from('evento_pareja')
+      .select('id, nombre, ubicacion, fecha_inicio, fecha_fin, ciudad, nube_url')
+      .eq('id', family.event_id)
+      .maybeSingle() as Promise<{ data: Evento | null }>,
     supabase.from('agreements').select('id, status').eq('family_id', family.id),
     supabase.from('intake_responses').select('id').eq('family_id', family.id).maybeSingle(),
     supabase
@@ -79,7 +85,7 @@ export async function cargarMiRetiro(
 
   return {
     familia: { id: family.id, nombre_familia: family.nombre_familia, event_id: family.event_id },
-    evento,
+    evento: evento ?? null,
     storybook: estadoEntrega(family.storybook_status),
     video: estadoEntrega(family.video_status),
     acuerdosTotal: acuerdos?.length ?? 0,

@@ -4,6 +4,7 @@ import { createBrowserClient } from '@supabase/ssr'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import Link from 'next/link'
+import { guardarNota } from '@/lib/notas'
 
 type TeamMember = { id: string; nombre: string; rol: string }
 
@@ -52,7 +53,7 @@ export default function NuevoItemForm({ eventId, teamMembers }: Props) {
       ? form.responsable_custom || null
       : form.responsable || null
 
-    const { error: err } = await supabase.from('itinerary_items').insert({
+    const { data: creado, error: err } = await supabase.from('itinerary_items').insert({
       event_id: eventId,
       titulo: form.titulo,
       dia: parseInt(form.dia),
@@ -64,13 +65,13 @@ export default function NuevoItemForm({ eventId, teamMembers }: Props) {
       ubicacion: form.ubicacion || null,
       responsable,
       visibilidad: form.visibilidad,
-      notas_staff: form.notas_staff || null,
       grupo: form.grupo || null,
       created_by: user?.id,
-    })
+    }).select('id').single()
 
+    const errNota = creado ? await guardarNota(supabase, 'itinerary_notas', creado.id, form.notas_staff) : null
     setSaving(false)
-    if (err) { setError(err.message); return }
+    if (err || errNota) { setError(err?.message ?? errNota); return }
     router.push(`/eventos/${eventId}/itinerario`)
   }
 

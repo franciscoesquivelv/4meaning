@@ -6,9 +6,12 @@ import { diasHasta, tramoDe, type DatosMiRetiro, type Tramo } from '@/lib/partic
 // página, porque la abren dos personas: la pareja y el equipo desde la previa
 // del admin. Una sola fuente, así que lo que ve el equipo es lo que hay.
 
+// `fecha_inicio` y `fecha_fin` son columnas `date`: "2026-12-01" sin hora.
+// `new Date("2026-12-01")` es medianoche UTC, y en la sede (UTC-6) eso cae el
+// 30 de noviembre. Con el mediodia local el dia no se corre.
 function fecha(d: string | null) {
   if (!d) return ''
-  return new Date(d).toLocaleDateString('es-MX', { day: '2-digit', month: 'long' })
+  return new Date(d + 'T12:00:00').toLocaleDateString('es-MX', { day: '2-digit', month: 'long' })
 }
 
 // ── El arco ─────────────────────────────────────────────────────
@@ -223,6 +226,8 @@ export default function MiRetiro({ datos, previa = false }: { datos: DatosMiReti
           <Fila href="/programa" inerte={previa} titulo="El programa" sub="Lo que va a pasar cada día" />
           <Fila href="/info" inerte={previa} titulo="Información del retiro" sub="Sede, habitación y qué llevar" />
           <Fila href="/documentos" inerte={previa} titulo="Documentos" />
+          <Fila href="/materiales" inerte={previa} titulo="Materiales" sub="Lo que el equipo comparte" />
+          {yaPaso && <Fila href="/compromisos" inerte={previa} titulo="Compromisos" />}
           <Fila href="/equipo" inerte={previa} titulo="Quién los acompaña" />
 
           {evento?.nube_url && (

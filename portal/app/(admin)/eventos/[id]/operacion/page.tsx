@@ -2,6 +2,7 @@
 // alter table public.itinerary_items add column if not exists delayed boolean not null default false;
 
 import { createClient } from '@/lib/supabase/server'
+import { notaDe } from '@/lib/notas'
 import { redirect, notFound } from 'next/navigation'
 import OperacionClient from './OperacionClient'
 
@@ -52,7 +53,7 @@ export default async function OperacionPage({ params }: { params: { id: string }
   ] = await Promise.all([
     supabase
       .from('families')
-      .select('id, nombre_familia, nombre1, nombre2, habitacion, status, checked_in_at, notas')
+      .select('id, nombre_familia, nombre1, nombre2, habitacion, status, checked_in_at, families_notas(notas)')
       .eq('event_id', params.id)
       .order('nombre_familia'),
     supabase
@@ -97,7 +98,7 @@ export default async function OperacionPage({ params }: { params: { id: string }
   return (
     <OperacionClient
       evento={evento}
-      families={families ?? []}
+      families={(families ?? []).map(({ families_notas, ...f }) => ({ ...f, notas: notaDe(families_notas) }))}
       items={allItems ?? []}
       announcements={announcements ?? []}
       today={today}

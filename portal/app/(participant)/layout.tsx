@@ -34,13 +34,6 @@ export default async function ParticipantLayout({ children }: { children: React.
   // Quien llega aquí siendo del equipo es porque abrió la previa a
   // propósito, con ?familia= señalando a qué pareja quiere mirar.
 
-  const { data: family } = await supabase
-    .from('families')
-    .select('nombre_familia, event_id, events(nombre)')
-    .or(`user_id1.eq.${user.id},user_id2.eq.${user.id}`)
-    .limit(1)
-    .maybeSingle()
-
   // marca-trascendencia fija la dominancia: dentro de aquí, `bg-dom-deep`
   // pinta vino y no teal. Lo declara el layout de la marca, no cada pantalla.
   //
@@ -50,7 +43,7 @@ export default async function ParticipantLayout({ children }: { children: React.
   // una por una sin que las demás queden con texto claro sobre fondo claro.
   return (
     <div className="marca-trascendencia min-h-screen bg-paper">
-      <main className="max-w-lg mx-auto pb-24">
+      <main className="max-w-lg md:max-w-3xl mx-auto pb-24 md:pt-14 md:pb-12">
         {children}
       </main>
       <ParticipantNav />

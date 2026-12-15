@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
+import { notaDe } from '@/lib/notas'
 import { redirect, notFound } from 'next/navigation'
 import Link from 'next/link'
 import DeleteTeamMemberButton from './DeleteTeamMemberButton'
@@ -17,7 +18,7 @@ export default async function EquipoPage({ params }: { params: { id: string } })
 
   const { data: members } = await supabase
     .from('event_team')
-    .select('id, nombre, rol, bio_publica, notas_equipo, orden')
+    .select('id, nombre, rol, bio_publica, orden, event_team_notas(notas)')
     .eq('event_id', params.id)
     .order('orden')
 
@@ -65,7 +66,7 @@ export default async function EquipoPage({ params }: { params: { id: string } })
                   <td className="px-4 py-3 font-medium text-slate-900">{m.nombre}</td>
                   <td className="px-4 py-3 text-slate-600">{m.rol}</td>
                   <td className="px-4 py-3 text-slate-500">{truncate(m.bio_publica, 60)}</td>
-                  <td className="px-4 py-3 text-slate-500">{truncate(m.notas_equipo, 60)}</td>
+                  <td className="px-4 py-3 text-slate-500">{truncate(notaDe(m.event_team_notas), 60)}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
                       <Link

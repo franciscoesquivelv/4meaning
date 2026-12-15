@@ -1,5 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
+import { notaDe } from '@/lib/notas'
+import { PrintButton } from '../PrintButtons'
 
 export default async function AgendaPage({
   searchParams,
@@ -23,10 +25,14 @@ export default async function AgendaPage({
     if (!fam) return <div style={{ padding: 24, fontFamily: 'sans-serif' }}>Acceso no autorizado.</div>
   }
 
+  // Solo el equipo puede pedir la versión con notas. La pareja que añada
+  // ?modo=equipo a la dirección recibe la agenda de las parejas.
+  const esEquipo = modo === 'equipo' && isStaff
+
   const [{ data: evento }, { data: items }] = await Promise.all([
-    supabase.from('events').select('nombre, ciudad, pais, fecha_inicio, fecha_fin, capitulo').eq('id', event_id).single(),
+    supabase.from('evento_pareja').select('nombre, ciudad, pais, fecha_inicio, fecha_fin, capitulo').eq('id', event_id).single(),
     supabase.from('itinerary_items')
-      .select('dia, fecha, hora_inicio, hora_fin, titulo, descripcion, tipo, visibilidad, ubicacion, responsable, notas_staff')
+      .select('dia, fecha, hora_inicio, hora_fin, titulo, descripcion, tipo, visibilidad, ubicacion, responsable, itinerary_notas(notas)')
       .eq('event_id', event_id)
       .order('dia').order('orden').order('hora_inicio'),
   ])
@@ -34,8 +40,6 @@ export default async function AgendaPage({
   if (!evento) {
     return <div style={{ padding: 32, color: '#666' }}>Evento no encontrado.</div>
   }
-
-  const esEquipo = modo === 'equipo'
 
   // Filter: equipo ve todo, participantes solo ven participant/all
   const visibleItems = (items ?? []).filter(item =>
@@ -155,8 +159,8 @@ export default async function AgendaPage({
                           {item.tipo !== 'actividad' && <span className="item-tag" style={{ color: tipoColor[item.tipo] ?? '#aaa', textTransform: 'uppercase' }}>{item.tipo}</span>}
                         </div>
                       )}
-                      {esEquipo && item.notas_staff && (
-                        <div className="item-notas">{item.notas_staff}</div>
+                      {esEquipo && notaDe(item.itinerary_notas) && (
+                        <div className="item-notas">{notaDe(item.itinerary_notas)}</div>
                       )}
                     </div>
                   </div>
@@ -170,21 +174,19 @@ export default async function AgendaPage({
       <div className="print-bar no-print">
         <div className="mode-toggle">
           <a
-            href={`/imprimir/agenda?event_id=${event_id}&modo=participantes`}
+            href={`/agenda?event_id=${event_id}&modo=participantes`}
             className={`mode-link ${!esEquipo ? 'active' : ''}`}
           >
             Participantes
           </a>
           <a
-            href={`/imprimir/agenda?event_id=${event_id}&modo=equipo`}
+            href={`/agenda?event_id=${event_id}&modo=equipo`}
             className={`mode-link ${esEquipo ? 'active' : ''}`}
           >
             Equipo (detallada)
           </a>
         </div>
-        <button className="print-btn" onClick={() => window.print()}>
-          Imprimir / Guardar PDF
-        </button>
+        <PrintButton />
       </div>
     </>
   )

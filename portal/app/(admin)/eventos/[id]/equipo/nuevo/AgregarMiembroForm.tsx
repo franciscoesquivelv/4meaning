@@ -4,6 +4,7 @@ import { createBrowserClient } from '@supabase/ssr'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import Link from 'next/link'
+import { guardarNota } from '@/lib/notas'
 
 interface Props {
   eventId: string
@@ -36,17 +37,17 @@ export default function AgregarMiembroForm({ eventId, eventNombre }: Props) {
     setSaving(true)
     setError(null)
 
-    const { error: err } = await supabase.from('event_team').insert({
+    const { data: creado, error: err } = await supabase.from('event_team').insert({
       event_id: eventId,
       nombre: form.nombre,
       rol: form.rol,
       bio_publica: form.bio_publica || null,
-      notas_equipo: form.notas_equipo || null,
       orden: parseInt(form.orden) || 0,
-    })
+    }).select('id').single()
 
+    const errNota = creado ? await guardarNota(supabase, 'event_team_notas', creado.id, form.notas_equipo) : null
     setSaving(false)
-    if (err) { setError(err.message); return }
+    if (err || errNota) { setError(err?.message ?? errNota); return }
     router.push(`/eventos/${eventId}/equipo`)
   }
 

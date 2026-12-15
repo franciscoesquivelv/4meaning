@@ -1,52 +1,17 @@
-import { createClient } from '@/lib/supabase/server'
-import { retiroTerminado } from '@/lib/participante/tiempo'
 import ParticipantNavLinks from './ParticipantNavLinks'
 
-// ── LA BARRA DE LA PAREJA ───────────────────────────────────────
+// LA BARRA DE LA PAREJA
 //
-// ANTES: cinco pestañas, y una de ellas era un candado. Compromisos vivia en
-// la barra durante las seis semanas de vispera y durante los tres dias del
-// retiro, o sea el 100% del tiempo en que la pareja usa la app, y lo unico
-// que hacia al tocarla era decir "Disponible al terminar el retiro". Un
-// quinto de la navegacion principal era una puerta cerrada.
+// Cinco entradas fijas: Inicio, Programa, Avisos, Materiales y Configuración. Antes
+// habia una cuarta que cambiaba con el tiempo (Firmar antes del retiro,
+// Compromisos despues). Firmar se quito porque lo que se firma es un PDF fuera
+// del portal; Compromisos pasa a una fila de Inicio cuando el retiro termina.
+// Configuración existe para que cualquiera pueda cerrar sesion y cambiar su
+// contraseña. `/cuenta` ya es de PersonaLab, por eso no se llama asi.
 //
-// AHORA: cuatro, y la cuarta es la que esta viva hoy.
-//
-//   Antes del retiro:  Inicio . Programa . Avisos . Firmar
-//   Despues:           Inicio . Programa . Avisos . Compromisos
-//
-// El intercambio no es un truco de espacio: es que las dos pestañas son
-// exactamente contrarias en el tiempo. Firmar solo tiene sentido antes de
-// llegar, y despues es una tarea que ya no existe. Compromisos solo tiene
-// sentido despues, y antes es un candado. Nunca las dos a la vez.
-//
-// LO QUE SE PIERDE, dicho sin maquillar: despues del retiro, Acuerdos sale
-// de la barra. Sigue alcanzable desde Inicio, que lista los acuerdos ya
-// firmados (`components/participante/MiRetiro.tsx:221`).
-//
-// LIMITE CONOCIDO DE LA PREVIA: quien mira desde el equipo no tiene familia
-// propia, asi que aqui no hay fecha de retiro que leer y la barra cae al
-// estado de antes del retiro. La previa del evento enumera las nueve
-// pantallas por su cuenta, asi que Compromisos se sigue pudiendo revisar
-// desde ahi; lo que no refleja el momento es la barra de abajo.
+// En el telefono la barra va abajo. Desde un escritorio (md en adelante) va
+// arriba, en una columna mas ancha.
 
-export default async function ParticipantNav() {
-  const supabase = createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-
-  let yaPaso = false
-
-  if (user) {
-    const { data: familia } = await supabase
-      .from('families')
-      .select('events(fecha_fin)')
-      .or(`user_id1.eq.${user.id},user_id2.eq.${user.id}`)
-      .limit(1)
-      .maybeSingle()
-
-    const evento = (familia?.events ?? null) as { fecha_fin: string | null } | null
-    yaPaso = retiroTerminado(evento?.fecha_fin)
-  }
-
-  return <ParticipantNavLinks yaPaso={yaPaso} />
+export default function ParticipantNav() {
+  return <ParticipantNavLinks />
 }

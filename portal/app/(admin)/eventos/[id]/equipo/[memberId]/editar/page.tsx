@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
+import { notaDe } from '@/lib/notas'
 import { redirect, notFound } from 'next/navigation'
 import Link from 'next/link'
 import EditMemberForm from './EditMemberForm'
@@ -23,7 +24,7 @@ export default async function EditarMiembroPage({
 
   const { data: miembro } = await supabase
     .from('event_team')
-    .select('id, nombre, rol, bio_publica, notas_equipo, orden')
+    .select('id, nombre, rol, bio_publica, orden, event_team_notas(notas)')
     .eq('id', params.memberId)
     .eq('event_id', params.id)
     .single()
@@ -66,7 +67,7 @@ export default async function EditarMiembroPage({
           nombre: miembro.nombre,
           rol: miembro.rol,
           bio_publica: miembro.bio_publica,
-          notas_equipo: miembro.notas_equipo,
+          notas_equipo: notaDe(miembro.event_team_notas),
           orden: miembro.orden,
         }}
       />

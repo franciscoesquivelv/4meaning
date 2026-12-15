@@ -4,6 +4,7 @@ import { createBrowserClient } from '@supabase/ssr'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import Link from 'next/link'
+import { guardarNota } from '@/lib/notas'
 
 type Item = {
   id: string
@@ -85,13 +86,13 @@ export default function EditarItemForm({ item, teamMembers }: Props) {
         ubicacion: form.ubicacion || null,
         responsable,
         visibilidad: form.visibilidad,
-        notas_staff: form.notas_staff || null,
         grupo: form.grupo || null,
       })
       .eq('id', item.id)
 
+    const errNota = err ? null : await guardarNota(supabase, 'itinerary_notas', item.id, form.notas_staff)
     setSaving(false)
-    if (err) { setError(err.message); return }
+    if (err || errNota) { setError((err ?? { message: errNota }).message ?? null); return }
     router.push(`/eventos/${item.event_id}/itinerario`)
   }
 
